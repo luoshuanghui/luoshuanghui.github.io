@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>双辉的折腾笔记 · 12GB 实验室</title>
+<title>双辉的脑洞片场 · AI 影像短片</title>
 <style>
   :root{--ink:#141821;--sub:#5c6675;--line:#e5e9f0;--blue:#2f6bff;--bg:#f6f8fc}
   *{box-sizing:border-box}
@@ -32,53 +32,53 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="eyebrow">PERSONAL HOBBY LOG · SINCE 2026</div>
-  <h1>在一张 12GB 显卡上，折腾本地 AI 生成</h1>
-  <p class="lead">写了十多年 Java，下班后把 ComfyUI、ffmpeg 和一堆开源模型拼成一条能自己跑的产线。这里只记三件事：跑通了什么、踩了什么坑、花了多少电费。<br><strong>纯属业余爱好，不接单、不卖课、不做商业服务。</strong></p>
+  <div class="eyebrow">AI SHORT FILMS · A ONE-MAN LAB</div>
+  <h1>每期一个脑洞，30 秒讲一个小反转</h1>
+  <p class="lead">画面全部由本地 AI 生成，主角、色调和声音都不换。不追热点、不搬运、不做教程，只把一个个奇怪的设定拍出来。<br><strong>每周两期，按编号更新。</strong></p>
 
   <div class="cards">
     <div class="card">
-      <h3>本地出图链路</h3>
-      <p>Z-Image Turbo 加 Wan2.2 TI2V 5B，在 12GB 显存上从出图走到图生视频；把模型尺寸、加载顺序、显存峰值都记下来。</p>
-      <div class="price">状态：已跑通，笔记整理中</div>
+      <h3>固定结构</h3>
+      <p>3 秒抛设定、20 秒推进、7 秒反转，最后一句固定口头禅收口。不解释、不铺垫，靠画面把话说完。</p>
+      <div class="price">0–3s / 3–20s / 20–27s / 27–30s</div>
     </div>
     <div class="card">
-      <h3>Java 调批量队列</h3>
-      <p>用老本行的方式调 ComfyUI /prompt：批量提交、轮询 /history、失败重试、耗时统计。纯属自己想让脚本别再靠手点。</p>
-      <div class="price">状态：原型可跑，准备开源</div>
+      <h3>固定视觉</h3>
+      <p>冷蓝主色 + 单一暖光点，同一主角形象、同一构图习惯、角标永远在同一个位置。关掉声音也能认出来。</p>
+      <div class="price">主角与色调跨期不换</div>
     </div>
     <div class="card">
-      <h3>AI 标识小工具</h3>
-      <p>几十行代码给视频加显式角标和隐式元数据，ffprobe 能验出来。发内容时按规矩主动声明，图个安心。</p>
-      <div class="price">状态：自用中，随笔记放出</div>
+      <h3>固定声音</h3>
+      <p>同一个旁白音色、同一段 BGM 动机、同一个转场音效。重复出现的东西，才叫风格。</p>
+      <div class="price">片尾编号 + AI 生成声明</div>
     </div>
   </div>
 
-  <h2>我的机器（都是实测，不是配置推荐）</h2>
+  <h2>栏目信息</h2>
   <table>
-    <tr><th>项</th><th>实测</th></tr>
-    <tr><td>算力</td><td>RTX 5070 12GB · Ryzen 7 9800X3D · 47GB RAM</td></tr>
-    <tr><td>模型链路</td><td>Z-Image Turbo / Wan2.2 TI2V 5B / Qwen3-4B / UMT5-XXL，约 36GB</td></tr>
-    <tr><td>后期</td><td>.ass/.srt 字幕、TTS 配音、BGM、环境音、调色、成片封装</td></tr>
-    <tr><td>生成成本</td><td>约 0.27 元/小时满载；1 分钟成片含抽卡 1–2 元电费</td></tr>
-    <tr><td>工程栈</td><td>Java / Spring Boot · Python · ComfyUI API · ffmpeg</td></tr>
+    <tr><th>项</th><th>说明</th></tr>
+    <tr><td>形态</td><td>30–60 秒竖屏短片；B 站 / 公众号另出横屏加长版与图文版</td></tr>
+    <tr><td>更新</td><td>每周 2 期，每 12 期一个主题季，按编号连载</td></tr>
+    <tr><td>画面</td><td>本地生成 + 字幕、配音、BGM、调色与封装，全部自己跑</td></tr>
+    <tr><td>边界</td><td>不蹭明星脸、不碰真实事件、不做擦边、不做收益承诺类内容</td></tr>
+    <tr><td>标识</td><td>每期加显式角标与隐式元数据，发布时主动声明 AI 生成</td></tr>
   </table>
 
-  <h2>笔记与开源</h2>
-  <p class="lead">12GB 显存链路、Java 调 ComfyUI 批量队列、AI 标识落地、本地与云算力成本平衡点等实操记录，慢慢写、慢慢发。<br>
+  <h2>幕后与工具</h2>
+  <p class="lead">偶尔写一点「这一期是怎么做出来的」，比如废片率、角色一致性怎么保持、一次生成一批分镜的笨办法。工具脚本和分镜素材会慢慢放出来。<br>
   仓库与文章链接：<span style="color:var(--blue)">开源仓库建设中，2026-12-27 上线后回填</span></p>
   <!-- 开源仓库上线后，将上面的占位文字替换为真实链接。 -->
 
   <div class="cta">
-    <h3>也踩过同样的坑？</h3>
-    <p>欢迎交流、纠错、交换踩坑记录：<a href="mailto:827778341@qq.com">827778341@qq.com</a>　|　<a href="https://lzyit.com">lzyit.com</a><br>
-    这里没有客服，也没有服务清单，只有一个同样在折腾的人。</p>
+    <h3>也做过同一个脑洞？</h3>
+    <p>欢迎聊聊设定、纠错、交换踩过的坑：<a href="mailto:827778341@qq.com">827778341@qq.com</a>　|　<a href="https://lzyit.com">lzyit.com</a><br>
+    这里没有客服，也没有服务清单，只有一个人在拍短片。</p>
   </div>
 
   <div class="foot">
     本站展示的生成内容均按《人工智能生成合成内容标识办法》添加显式与隐式标识，并在发布平台主动声明。<br>
-    本站为个人业余技术笔记，不提供任何商业服务、不作为微短剧出品方，页面不构成任何收益承诺。<br>
-    © 2026 双辉的折腾笔记 · <a href="https://lzyit.com" style="color:var(--sub)">lzyit.com</a>
+    本站为个人短片栏目页，不提供商业服务、不作为微短剧出品方，页面不构成任何收益承诺。<br>
+    © 2026 双辉的脑洞片场 · <a href="https://lzyit.com" style="color:var(--sub)">lzyit.com</a>
   </div>
 </div>
 </body>
