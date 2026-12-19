@@ -5,57 +5,174 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>一天一个如果 · AI 影像短片</title>
 <style>
-  :root{--ink:#141821;--sub:#5c6675;--line:#e5e9f0;--blue:#2f6bff;--bg:#f6f8fc}
+  :root{
+    --bg:#080d1a; --panel:#0f1830; --panel2:#0c1428;
+    --line:rgba(140,170,220,.16); --ink:#e9eefb; --sub:#9aa9c4;
+    --blue:#7aa2ff; --warm:#ffb35c;
+    --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
-  .wrap{max-width:920px;margin:0 auto;padding:56px 24px 80px}
-  .eyebrow{font-size:12px;letter-spacing:2px;color:var(--blue);font-weight:600}
-  h1{font-size:34px;margin:10px 0 12px;letter-spacing:-.8px;font-weight:650}
-  h2{font-size:19px;margin:44px 0 16px;font-weight:600}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);
+    background:radial-gradient(1100px 620px at 50% -12%,#172744 0%,#080d1a 62%) fixed,var(--bg);
+    font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+    overflow-x:hidden;
+  }
+  /* 细网格 + 唯一暖光点 */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:linear-gradient(rgba(140,170,220,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,220,.045) 1px,transparent 1px);
+    background-size:52px 52px;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 85%);
+    mask-image:linear-gradient(to bottom,#000 0%,transparent 85%);
+  }
+  .glow{
+    position:fixed;left:0;top:0;width:520px;height:520px;z-index:0;pointer-events:none;
+    border-radius:50%;opacity:.5;will-change:transform;
+    background:radial-gradient(circle,rgba(255,179,92,.20) 0%,rgba(255,179,92,.07) 32%,transparent 68%);
+    filter:blur(6px);
+  }
+  .wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:64px 24px 84px}
+  .eyebrow{font:600 12px/1.4 var(--mono);letter-spacing:2.4px;color:var(--blue);display:flex;align-items:center;gap:10px}
+  .eyebrow .pulse{width:7px;height:7px;border-radius:50%;background:var(--warm);box-shadow:0 0 12px var(--warm);animation:blink 2.4s ease-in-out infinite}
+  @keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+  h1{font-size:36px;margin:14px 0 12px;letter-spacing:-1px;font-weight:650;line-height:1.35}
+  h2{font-size:19px;margin:52px 0 18px;font-weight:600}
   p.lead{font-size:16px;color:var(--sub);max-width:680px}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+  .lead strong{color:var(--ink);font-weight:600}
+
+  /* 如果生成器 */
+  .ifbox{
+    margin-top:34px;background:linear-gradient(160deg,var(--panel) 0%,var(--panel2) 100%);
+    border:1px solid var(--line);border-radius:16px;padding:24px 26px 20px;
+    box-shadow:0 24px 70px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.04);
+    position:relative;overflow:hidden;cursor:pointer;
+  }
+  .ifbox::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,179,92,.13),transparent 66%);pointer-events:none}
+  .ifhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:12px/1.4 var(--mono)}
+  .iftag{color:var(--warm);letter-spacing:2px;border:1px solid rgba(255,179,92,.4);border-radius:999px;padding:3px 10px}
+  .ifno{color:var(--blue);letter-spacing:1px}
+  .ifhint{color:var(--sub);margin-left:auto;font-family:inherit}
+  .ifq{font-size:23px;font-weight:600;line-height:1.6;margin:22px 0 6px;min-height:38px;letter-spacing:-.3px}
+  .ifq .cursor{display:inline-block;width:2px;height:1.05em;background:var(--blue);vertical-align:-.16em;margin-left:3px;animation:blink 1s step-end infinite}
+  .ifq.dim{color:var(--sub)}
+  .ifa{
+    font-size:16px;color:var(--warm);margin:0;max-height:0;opacity:0;overflow:hidden;
+    transition:max-height .45s ease,opacity .45s ease,margin .45s ease;
+  }
+  .ifa.show{max-height:80px;opacity:1;margin:2px 0 14px}
+  .ifa::before{content:"↳ 那么，";color:var(--sub);margin-right:6px}
+  .ifflow{display:flex;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .btn{
+    font:600 13px/1 inherit;color:#0a1020;background:var(--warm);border:0;border-radius:8px;
+    padding:10px 16px;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,179,92,.28)}
+  .btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--line)}
+  .btn.ghost:hover{box-shadow:none;border-color:var(--blue)}
+  .catch{font:600 13px/1 var(--mono);color:var(--warm);opacity:0;transform:translateY(4px);transition:.4s ease}
+  .catch.show{opacity:1;transform:none}
+  .season{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);flex-wrap:wrap}
+  .dots{display:flex;gap:5px;margin-left:auto}
+  .dots i{width:14px;height:5px;border-radius:3px;background:rgba(140,170,220,.2);transition:.35s ease}
+  .dots i.on{background:var(--blue);box-shadow:0 0 10px rgba(122,162,255,.7)}
+  .dots i.past{background:rgba(122,162,255,.45)}
+
+  /* 三张锚点卡：翻面看反面 */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px;perspective:1000px}
+  .card{height:186px;cursor:pointer;outline:none}
+  .card .inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+  .card.flipped .inner,.card:hover .inner,.card:focus-visible .inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;overflow:hidden}
+  .face.back{transform:rotateY(180deg);background:linear-gradient(150deg,#1a2440,#101a30);display:flex;flex-direction:column;justify-content:center}
+  .face.back .tag{font:600 11px/1 var(--mono);letter-spacing:2px;color:var(--warm);margin-bottom:12px}
+  .face.back p{font-size:15px;color:var(--ink);line-height:1.8}
   .card h3{font-size:16px;margin:0 0 8px;font-weight:600}
   .card p{font-size:13px;color:var(--sub);margin:0}
-  .card .price{font-size:12px;color:var(--blue);margin-top:12px;font-weight:600}
-  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:14px}
-  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
-  th{background:#eef2f9;font-weight:600}
+  .card .price{font:600 11px/1.5 var(--mono);color:var(--blue);margin-top:12px}
+  .flipmark{position:absolute;right:16px;top:16px;font:11px/1 var(--mono);color:var(--sub);opacity:.6}
+
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:rgba(122,162,255,.09);font-weight:600;color:var(--blue)}
+  tbody tr{transition:background .25s ease,padding .25s ease}
+  tbody tr:hover{background:rgba(122,162,255,.07)}
+  tbody tr:hover td:first-child::before{content:"●";color:var(--warm);margin-right:8px;font-size:9px}
   tr:last-child td{border-bottom:none}
-  .cta{background:#141821;color:#fff;border-radius:12px;padding:26px 28px;margin-top:36px}
+  td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+  td:last-child{color:var(--sub)}
+
+  .cta{background:linear-gradient(135deg,#16233f,#0d1529);border:1px solid var(--line);color:#fff;border-radius:14px;padding:28px;margin-top:40px;position:relative;overflow:hidden}
+  .cta::before{content:"";position:absolute;width:180px;height:180px;right:-50px;bottom:-90px;border-radius:50%;background:radial-gradient(circle,rgba(255,179,92,.2),transparent 70%)}
   .cta h3{margin:0 0 8px;font-size:18px;font-weight:600}
-  .cta p{margin:0;color:#c3cad8;font-size:14px}
-  .cta a{color:#8fb0ff;text-decoration:none}
-  .foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
-  @media(max-width:720px){.cards{grid-template-columns:1fr}h1{font-size:27px}}
+  .cta p{margin:0;color:#b8c4dc;font-size:14px;position:relative}
+  .cta a{color:var(--blue);text-decoration:none;border-bottom:1px dashed rgba(122,162,255,.5)}
+  .foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);line-height:2}
+  .foot a{color:var(--sub)}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(max-width:720px){
+    .cards{grid-template-columns:1fr}.card{height:158px}h1{font-size:27px}
+    .wrap{padding:44px 18px 64px}.ifq{font-size:20px}.ifhint{display:none}
+    .dots{margin-left:0}.glow{width:340px;height:340px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}.glow{display:none}
+  }
 </style>
 </head>
 <body>
+<div class="glow" id="glow" aria-hidden="true"></div>
 <div class="wrap">
-  <div class="eyebrow">AI SHORT FILMS · A ONE-MAN LAB</div>
-  <h1>每期一个如果，30 秒讲一个小反转</h1>
-  <p class="lead">画面全部由本地 AI 生成，主角、色调和声音都不换。不追热点、不搬运、不做教程，只把一个个奇怪的设定拍出来。<br><strong>每周两期，按编号更新。</strong></p>
+  <div class="eyebrow reveal"><span class="pulse"></span>AI SHORT FILMS · A ONE-MAN LAB</div>
+  <h1 class="reveal">每期一个如果，30 秒讲一个小反转</h1>
+  <p class="lead reveal">画面全部由本地 AI 生成，主角、色调和声音都不换。不追热点、不搬运、不做教程，只把一个个奇怪的设定拍出来。<br><strong>每周两期，按编号更新。</strong></p>
+
+  <!-- 如果生成器：设定与反转全部取自 04-content/选题库.md 的 12 期 -->
+  <div class="ifbox reveal" id="ifbox" role="group" aria-label="如果生成器">
+    <div class="ifhead">
+      <span class="iftag">IF / 如果</span>
+      <span class="ifno" id="ifno">第 001 个如果</span>
+      <span class="ifhint">点一下，看它怎么反转</span>
+    </div>
+    <div class="ifq" id="ifq">如果城市每天只亮一盏灯</div>
+    <p class="ifa" id="ifa">最后发现灯是给人指路回家的</p>
+    <div class="ifflow">
+      <button class="btn" id="flipBtn" type="button">那么呢？</button>
+      <button class="btn ghost" id="nextBtn" type="button">再想一个 →</button>
+      <span class="catch" id="catch">如果成立。</span>
+    </div>
+    <div class="season"><span>一季 12 期 · 设定已写好，片子还在慢慢生成</span><div class="dots" id="dots"></div></div>
+  </div>
 
   <div class="cards">
-    <div class="card">
-      <h3>固定结构</h3>
-      <p>3 秒抛设定、20 秒推进、7 秒反转，最后一句固定口头禅收口。不解释、不铺垫，靠画面把话说完。</p>
-      <div class="price">0–3s / 3–20s / 20–27s / 27–30s</div>
+    <div class="card reveal" tabindex="0" role="button" aria-label="固定结构，点击翻面">
+      <div class="inner">
+        <div class="face"><span class="flipmark">↻</span><h3>固定结构</h3><p>3 秒抛设定、20 秒推进、7 秒反转，最后一句固定口头禅收口。不解释、不铺垫，靠画面把话说完。</p><div class="price">0–3s / 3–20s / 20–27s / 27–30s</div></div>
+        <div class="face back"><span class="tag">反过来</span><p>不许解释。解释一次，反转就废了。</p></div>
+      </div>
     </div>
-    <div class="card">
-      <h3>固定视觉</h3>
-      <p>冷蓝主色 + 单一暖光点，同一主角形象、同一构图习惯、角标永远在同一个位置。关掉声音也能认出来。</p>
-      <div class="price">主角与色调跨期不换</div>
+    <div class="card reveal" tabindex="0" role="button" aria-label="固定视觉，点击翻面">
+      <div class="inner">
+        <div class="face"><span class="flipmark">↻</span><h3>固定视觉</h3><p>冷蓝主色 + 单一暖光点，同一主角形象、同一构图习惯、角标永远在同一个位置。关掉声音也能认出来。</p><div class="price">主角与色调跨期不换</div></div>
+        <div class="face back"><span class="tag">反过来</span><p>关掉声音，只看中间 10 秒，还能认出是这个号。</p></div>
+      </div>
     </div>
-    <div class="card">
-      <h3>固定声音</h3>
-      <p>同一个旁白音色、同一段 BGM 动机、同一个转场音效。重复出现的东西，才叫风格。</p>
-      <div class="price">片尾编号 + AI 生成声明</div>
+    <div class="card reveal" tabindex="0" role="button" aria-label="固定声音，点击翻面">
+      <div class="inner">
+        <div class="face"><span class="flipmark">↻</span><h3>固定声音</h3><p>同一个旁白音色、同一段 BGM 动机、同一个转场音效。重复出现的东西，才叫风格。</p><div class="price">片尾编号 + AI 生成声明</div></div>
+        <div class="face back"><span class="tag">反过来</span><p>重复出现的东西，才叫风格。</p></div>
+      </div>
     </div>
   </div>
 
-  <h2>栏目信息</h2>
-  <table>
+  <h2 class="reveal">栏目信息</h2>
+  <table class="reveal">
     <tr><th>项</th><th>说明</th></tr>
     <tr><td>形态</td><td>30–60 秒竖屏短片；B 站 / 公众号另出横屏加长版与图文版</td></tr>
     <tr><td>更新</td><td>每周 2 期，每 12 期一个主题季，按编号连载（名字里的「一天」是气质，不是日更）</td></tr>
@@ -64,22 +181,109 @@
     <tr><td>标识</td><td>每期加显式角标与隐式元数据，发布时主动声明 AI 生成</td></tr>
   </table>
 
-  <h2>幕后与工具</h2>
-  <p class="lead">偶尔写一点「这一期是怎么做出来的」，比如废片率、角色一致性怎么保持、一次生成一批分镜的笨办法。工具脚本和分镜素材会慢慢放出来。<br>
+  <h2 class="reveal">幕后与工具</h2>
+  <p class="lead reveal">偶尔写一点「这一期是怎么做出来的」，比如废片率、角色一致性怎么保持、一次生成一批分镜的笨办法。工具脚本和分镜素材会慢慢放出来。<br>
   仓库与文章链接：<span style="color:var(--blue)">开源仓库建设中，2026-12-27 上线后回填</span></p>
   <!-- 开源仓库上线后，将上面的占位文字替换为真实链接。 -->
 
-  <div class="cta">
+  <div class="cta reveal">
     <h3>也做过同一个脑洞？</h3>
     <p>欢迎聊聊设定、纠错、交换踩过的坑：<a href="mailto:827778341@qq.com">827778341@qq.com</a>　|　<a href="https://lzyit.com">lzyit.com</a><br>
     这里没有客服，也没有服务清单，只有一个人在拍短片。</p>
   </div>
 
-  <div class="foot">
+  <div class="foot reveal">
     本站展示的生成内容均按《人工智能生成合成内容标识办法》添加显式与隐式标识，并在发布平台主动声明。<br>
     本站为个人短片栏目页，不提供商业服务、不作为微短剧出品方，页面不构成任何收益承诺。<br>
-    © 2026 一天一个如果 · <a href="https://lzyit.com" style="color:var(--sub)">lzyit.com</a>
+    © 2026 一天一个如果 · <a href="https://lzyit.com">lzyit.com</a>
   </div>
 </div>
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 12 期设定与反转，全部来自选题库 */
+  var IFS = [
+    ['如果城市每天只亮一盏灯','最后发现灯是给人指路回家的'],
+    ['如果有人开始收集别人忘掉的梦','他自己就是别人忘掉的那个'],
+    ['如果一台机器学会说「算了」','它替人类做了那个决定'],
+    ['如果雨只下在一个人头上','他走到哪，哪里就放晴'],
+    ['如果把 36GB 模型塞进一张家用显卡','跑通的瞬间画面自己动了'],
+    ['如果 AI 生成的画面也有废片','废片自己拼成了一部片'],
+    ['如果有人专门修复被删掉的最后一句','那句是留给他的'],
+    ['如果有一间只在凌晨营业的便利店','收银员是白天的自己'],
+    ['如果给短片加标识也要花掉一天','角标成了片子里唯一的真人痕迹'],
+    ['如果角色在第 12 期第一次换了表情','观众才发现前 11 期是同一张脸'],
+    ['如果一个周末真能写出批量脚本','它一口气画出了 30 个分镜'],
+    ['如果折腾 30 天只记了一本账','最贵的不是电费，是删掉的 200 个废片']
+  ];
+  var i=0, flipped=false, touched=false, timer=null, autoTimer=null;
+  var q=document.getElementById('ifq'), a=document.getElementById('ifa'),
+      no=document.getElementById('ifno'), fb=document.getElementById('flipBtn'),
+      nb=document.getElementById('nextBtn'), ca=document.getElementById('catch'),
+      dots=document.getElementById('dots'), box=document.getElementById('ifbox');
+
+  for(var k=0;k<12;k++){ dots.appendChild(document.createElement('i')); }
+  function paintDots(){
+    var d=dots.children;
+    for(var k=0;k<d.length;k++){ d[k].className = k<i ? 'past' : (k===i ? 'on' : ''); }
+  }
+  function type(text){
+    clearInterval(timer);
+    if(reduce){ q.textContent=text; return; }
+    q.textContent=''; var n=0;
+    timer=setInterval(function(){ q.textContent=text.slice(0,++n); if(n>=text.length){clearInterval(timer);} },52);
+  }
+  function render(){ no.textContent='第 '+String(i+1).padStart(3,'0')+' 个如果'; type(IFS[i][0]); a.textContent=IFS[i][1]; paintDots(); }
+  function flip(){
+    flipped=!flipped;
+    a.classList.toggle('show',flipped); ca.classList.toggle('show',flipped); q.classList.toggle('dim',flipped);
+    fb.textContent=flipped?'收回去':'那么呢？';
+  }
+  function next(){
+    i=(i+1)%IFS.length; flipped=false;
+    a.classList.remove('show'); ca.classList.remove('show'); q.classList.remove('dim'); fb.textContent='那么呢？';
+    render();
+  }
+  function stopAuto(){ touched=true; clearTimeout(autoTimer); }
+  fb.addEventListener('click',function(e){e.stopPropagation();stopAuto();flip();});
+  nb.addEventListener('click',function(e){e.stopPropagation();stopAuto();next();});
+  box.addEventListener('click',function(){stopAuto();flip();});
+  box.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();stopAuto();flip();}});
+  render();
+  if(!reduce){
+    autoTimer=setTimeout(function(){
+      if(!touched){ flip(); autoTimer=setTimeout(function loop(){ if(touched)return; next(); setTimeout(function(){if(!touched)flip();},3400); autoTimer=setTimeout(loop,8000); },4600); }
+    },2600);
+  }
+
+  /* 卡片翻面（触屏用点击） */
+  var cards=document.querySelectorAll('.card');
+  cards.forEach(function(c){
+    c.addEventListener('click',function(){c.classList.toggle('flipped');});
+    c.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();c.classList.toggle('flipped');}});
+  });
+
+  /* 入场 */
+  var rev=document.querySelectorAll('.reveal');
+  if(reduce||!('IntersectionObserver' in window)){ rev.forEach(function(e){e.classList.add('in');}); }
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
+    rev.forEach(function(e){io.observe(e);});
+  }
+
+  /* 唯一暖光点：跟随鼠标，没人动就自己慢慢游走 */
+  if(!reduce){
+    var g=document.getElementById('glow'), cx=innerWidth*.7, cy=innerHeight*.35, tx=cx, ty=cy, auto=true;
+    addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;auto=false;},{passive:true});
+    (function tick(){
+      if(auto){var t=performance.now()/1000;tx=innerWidth*(.5+.34*Math.sin(t*.21));ty=innerHeight*(.42+.3*Math.sin(t*.29+1));}
+      cx+=(tx-cx)*.055; cy+=(ty-cy)*.055;
+      g.style.transform='translate3d('+cx+'px,'+cy+'px,0) translate(-50%,-50%)';
+      requestAnimationFrame(tick);
+    })();
+  }
+})();
+</script>
 </body>
 </html>
