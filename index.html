@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云端创客 · AI 生成产线技术服务</title>
+<style>
+  :root{--ink:#141821;--sub:#5c6675;--line:#e5e9f0;--blue:#2f6bff;--bg:#f6f8fc}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:56px 24px 80px}
+  .eyebrow{font-size:12px;letter-spacing:2px;color:var(--blue);font-weight:600}
+  h1{font-size:34px;margin:10px 0 12px;letter-spacing:-.8px;font-weight:650}
+  h2{font-size:19px;margin:44px 0 16px;font-weight:600}
+  p.lead{font-size:16px;color:var(--sub);max-width:680px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+  .card h3{font-size:16px;margin:0 0 8px;font-weight:600}
+  .card p{font-size:13px;color:var(--sub);margin:0}
+  .card .price{font-size:12px;color:var(--blue);margin-top:12px;font-weight:600}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:14px}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:#eef2f9;font-weight:600}
+  tr:last-child td{border-bottom:none}
+  .cta{background:#141821;color:#fff;border-radius:12px;padding:26px 28px;margin-top:36px}
+  .cta h3{margin:0 0 8px;font-size:18px;font-weight:600}
+  .cta p{margin:0;color:#c3cad8;font-size:14px}
+  .cta a{color:#8fb0ff;text-decoration:none}
+  .foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+  @media(max-width:720px){.cards{grid-template-columns:1fr}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">AI GENERATION PIPELINE · TECHNICAL SERVICES</div>
+  <h1>把本地 AI 生成能力，变成一条稳定的产线</h1>
+  <p class="lead">面向中小内容团队的 ComfyUI 批量任务编排、Java 后端集成与 AI 内容合规标识落地。全部基于本机真实跑通的链路：Z-Image Turbo + Wan2.2 TI2V 5B + 字幕/配音/BGM 自动化，12GB 显存即可运行。</p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>产线部署与编排</h3>
+      <p>把手工点击变成可批量、可重试、可观测的任务队列：工作流版本化、并发控制、显存保护、失败归因、一键导出交付包。</p>
+      <div class="price">部署包 + 文档 · 一次性交付</div>
+    </div>
+    <div class="card">
+      <h3>MCP / Agent 集成</h3>
+      <p>给现有内容系统接上本地生成能力：接口定义、鉴权、任务状态回调、资产库复用，1–3 天可交付的最小可用版本。</p>
+      <div class="price">按项目报价 · 含月维护选项</div>
+    </div>
+    <div class="card">
+      <h3>AI 标识合规模块</h3>
+      <p>显式角标 + 隐式元数据自动注入，ffprobe 可验证；附备案与合同表述清单，规避下架与账号处置风险。</p>
+      <div class="price">可独立采购 · 源码开源</div>
+    </div>
+  </div>
+
+  <h2>已验证的本机能力</h2>
+  <table>
+    <tr><th>项</th><th>实测</th></tr>
+    <tr><td>算力</td><td>RTX 5070 12GB · Ryzen 7 9800X3D · 47GB RAM</td></tr>
+    <tr><td>模型链路</td><td>Z-Image Turbo / Wan2.2 TI2V 5B / Qwen3-4B / UMT5-XXL，约 36GB</td></tr>
+    <tr><td>后期</td><td>.ass/.srt 字幕、TTS 配音、BGM、环境音、调色、成片封装</td></tr>
+    <tr><td>生成成本</td><td>约 0.27 元/小时满载；1 分钟成片含抽卡 1–2 元电费</td></tr>
+    <tr><td>工程栈</td><td>Java / Spring Boot · Python · ComfyUI API · ffmpeg</td></tr>
+  </table>
+
+  <h2>技术文章与开源</h2>
+  <p class="lead">12GB 显存链路、Java 调 ComfyUI 批量队列、AI 标识落地、本地与云算力成本平衡点等实操记录持续更新。<br>
+  仓库与文章链接：<span style="color:var(--blue)">开源仓库建设中，2026-12-27 上线后回填</span></p>
+  <!-- 开源仓库上线后，将上面的占位文字替换为真实链接。 -->
+
+  <div class="cta">
+    <h3>需要这套产线？</h3>
+    <p>技术服务、定制集成与月度维护，联系：<a href="mailto:827778341@qq.com">827778341@qq.com</a>　|　<a href="https://lzyit.com">lzyit.com</a><br>
+    主体：武侯区云端创客信息咨询服务部（个体工商户，成都武侯）</p>
+  </div>
+
+  <div class="foot">
+    本站展示的生成内容均按《人工智能生成合成内容标识办法》添加显式与隐式标识，并在发布平台主动声明。<br>
+    本站仅提供技术服务，不作为微短剧出品方；涉及上线备案与审核由委托方承担。页面不构成任何收益承诺。<br>
+    © 2026 云端创客 · <a href="https://lzyit.com" style="color:var(--sub)">lzyit.com</a>
+  </div>
+</div>
+</body>
+</html>
