@@ -19,7 +19,7 @@
     font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
     overflow-x:hidden;
   }
-  /* 细网格 + 唯一暖光点 */
+  /* 细网格 + 星尘 + 唯一暖光点 */
   body::before{
     content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
     background-image:linear-gradient(rgba(140,170,220,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,220,.045) 1px,transparent 1px);
@@ -27,27 +27,33 @@
     -webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 85%);
     mask-image:linear-gradient(to bottom,#000 0%,transparent 85%);
   }
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0;will-change:transform}
+  .stars i{position:absolute;display:block;border-radius:50%;background:#bcd0f5;animation:tw 4s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.75;transform:scale(1.2)}}
   .glow{
     position:fixed;left:0;top:0;width:520px;height:520px;z-index:0;pointer-events:none;
     border-radius:50%;opacity:.5;will-change:transform;
     background:radial-gradient(circle,rgba(255,179,92,.20) 0%,rgba(255,179,92,.07) 32%,transparent 68%);
     filter:blur(6px);
   }
-  .wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:64px 24px 84px}
+  .wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:64px 24px 84px}
   .eyebrow{font:600 12px/1.4 var(--mono);letter-spacing:2.4px;color:var(--blue);display:flex;align-items:center;gap:10px}
   .eyebrow .pulse{width:7px;height:7px;border-radius:50%;background:var(--warm);box-shadow:0 0 12px var(--warm);animation:blink 2.4s ease-in-out infinite}
   @keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
   h1{font-size:36px;margin:14px 0 12px;letter-spacing:-1px;font-weight:650;line-height:1.35}
-  h2{font-size:19px;margin:52px 0 18px;font-weight:600}
-  p.lead{font-size:16px;color:var(--sub);max-width:680px}
+  h2{font-size:19px;margin:56px 0 8px;font-weight:600;display:flex;align-items:baseline;gap:12px}
+  h2 .num{font:600 11px/1 var(--mono);color:var(--warm);letter-spacing:2px}
+  .sub{font-size:13px;color:var(--sub);margin:0 0 20px}
+  p.lead{font-size:16px;color:var(--sub);max-width:700px}
   .lead strong{color:var(--ink);font-weight:600}
+  a.inline{color:var(--blue);text-decoration:none;border-bottom:1px dashed rgba(122,162,255,.5)}
 
-  /* 如果生成器 */
+  /* ── 如果生成器：3D 翻面卡 ── */
   .ifbox{
     margin-top:34px;background:linear-gradient(160deg,var(--panel) 0%,var(--panel2) 100%);
     border:1px solid var(--line);border-radius:16px;padding:24px 26px 20px;
     box-shadow:0 24px 70px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.04);
-    position:relative;overflow:hidden;cursor:pointer;
+    position:relative;cursor:pointer;
   }
   .ifbox::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;
     background:radial-gradient(circle,rgba(255,179,92,.13),transparent 66%);pointer-events:none}
@@ -55,16 +61,28 @@
   .iftag{color:var(--warm);letter-spacing:2px;border:1px solid rgba(255,179,92,.4);border-radius:999px;padding:3px 10px}
   .ifno{color:var(--blue);letter-spacing:1px}
   .ifhint{color:var(--sub);margin-left:auto;font-family:inherit}
-  .ifq{font-size:23px;font-weight:600;line-height:1.6;margin:22px 0 6px;min-height:38px;letter-spacing:-.3px}
+  .ifstage{perspective:1400px;margin:18px 0 4px}
+  .ifcard{
+    position:relative;min-height:132px;transform-style:preserve-3d;
+    transition:transform .8s cubic-bezier(.2,.8,.2,1);
+  }
+  .ifcard.flipped{transform:rotateY(180deg)}
+  .ifface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    border-radius:12px;border:1px solid var(--line);padding:20px 22px;
+    background:linear-gradient(150deg,rgba(24,38,68,.85),rgba(12,20,40,.85))}
+  .ifface.back{transform:rotateY(180deg);background:linear-gradient(150deg,#22304f,#101a30);
+    border-color:rgba(255,179,92,.34);display:flex;flex-direction:column;justify-content:center}
+  .ifq{font-size:23px;font-weight:600;line-height:1.6;min-height:38px;letter-spacing:-.3px}
   .ifq .cursor{display:inline-block;width:2px;height:1.05em;background:var(--blue);vertical-align:-.16em;margin-left:3px;animation:blink 1s step-end infinite}
   .ifq.dim{color:var(--sub)}
-  .ifa{
-    font-size:16px;color:var(--warm);margin:0;max-height:0;opacity:0;overflow:hidden;
-    transition:max-height .45s ease,opacity .45s ease,margin .45s ease;
-  }
-  .ifa.show{max-height:80px;opacity:1;margin:2px 0 14px}
-  .ifa::before{content:"↳ 那么，";color:var(--sub);margin-right:6px}
-  .ifflow{display:flex;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .ifsub{font:12px/1.6 var(--mono);color:var(--sub);margin-top:14px}
+  .backtag{font:600 11px/1 var(--mono);letter-spacing:2px;color:var(--warm);margin-bottom:10px}
+  .ifa{font-size:17px;color:var(--ink);margin:0;font-weight:600;line-height:1.7}
+  .ifa::before{content:"↳ 那么，";color:var(--sub);margin-right:6px;font-weight:400}
+  .catch{font:600 14px/1 var(--mono);color:var(--warm);margin-top:14px;opacity:0;transform:translateY(6px);transition:.5s ease .18s}
+  .catch.show{opacity:1;transform:none}
+  .backnote{font-size:12px;color:var(--sub);margin:8px 0 0}
+  .ifflow{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
   .btn{
     font:600 13px/1 inherit;color:#0a1020;background:var(--warm);border:0;border-radius:8px;
     padding:10px 16px;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease;
@@ -72,19 +90,41 @@
   .btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,179,92,.28)}
   .btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--line)}
   .btn.ghost:hover{box-shadow:none;border-color:var(--blue)}
-  .catch{font:600 13px/1 var(--mono);color:var(--warm);opacity:0;transform:translateY(4px);transition:.4s ease}
-  .catch.show{opacity:1;transform:none}
-  .season{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);flex-wrap:wrap}
+  .flownote{font-size:12px;color:var(--sub)}
+  .season{display:flex;align-items:center;gap:14px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);flex-wrap:wrap}
   .dots{display:flex;gap:5px;margin-left:auto}
   .dots i{width:14px;height:5px;border-radius:3px;background:rgba(140,170,220,.2);transition:.35s ease}
   .dots i.on{background:var(--blue);box-shadow:0 0 10px rgba(122,162,255,.7)}
   .dots i.past{background:rgba(122,162,255,.45)}
+  .flash{animation:flash .8s ease}
+  @keyframes flash{0%,100%{box-shadow:0 24px 70px rgba(0,0,0,.34)}40%{box-shadow:0 0 0 2px rgba(255,179,92,.5),0 24px 70px rgba(0,0,0,.34)}}
 
-  /* 三张锚点卡：翻面看反面 */
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px;perspective:1000px}
-  .card{height:186px;cursor:pointer;outline:none}
+  /* ── 3D 如果星环 ── */
+  .galaxy{height:330px;position:relative;perspective:1100px;margin-top:8px;touch-action:pan-y;cursor:grab}
+  .galaxy.dragging{cursor:grabbing}
+  .galaxy::before{content:"";position:absolute;left:50%;top:54%;width:560px;height:120px;margin-left:-280px;
+    border-radius:50%;background:radial-gradient(ellipse,rgba(122,162,255,.13),transparent 70%);pointer-events:none;filter:blur(8px)}
+  .ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+  .node{
+    position:absolute;left:-78px;top:-52px;width:156px;height:104px;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    background:linear-gradient(150deg,rgba(24,38,68,.96),rgba(11,19,38,.96));
+    border:1px solid var(--line);border-radius:12px;padding:12px 13px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    box-shadow:0 14px 34px rgba(0,0,0,.4);transition:border-color .3s ease,box-shadow .3s ease;
+  }
+  .node .nno{font:600 10px/1 var(--mono);letter-spacing:1.6px;color:var(--blue)}
+  .node .ntx{font-size:13px;font-weight:600;line-height:1.5;color:var(--ink)}
+  .node .ndot{width:6px;height:6px;border-radius:50%;background:rgba(140,170,220,.35)}
+  .node.on{border-color:rgba(255,179,92,.7);box-shadow:0 0 0 1px rgba(255,179,92,.25),0 14px 40px rgba(255,179,92,.14)}
+  .node.on .ndot{background:var(--warm);box-shadow:0 0 10px var(--warm)}
+  .galaxy-tip{text-align:center;font:11px/1.6 var(--mono);color:var(--sub);letter-spacing:1px;margin-top:-4px}
+
+  /* ── 三张锚点卡：翻面看反面 ── */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;perspective:1000px}
+  .card{height:190px;cursor:pointer;outline:none}
   .card .inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
-  .card.flipped .inner,.card:hover .inner,.card:focus-visible .inner{transform:rotateY(180deg)}
+  .card.flipped .inner,.card:hover .inner,.card:focus-visible .inner{transform:rotateY(180deg) translateZ(12px)}
   .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
     background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;overflow:hidden}
   .face.back{transform:rotateY(180deg);background:linear-gradient(150deg,#1a2440,#101a30);display:flex;flex-direction:column;justify-content:center}
@@ -95,17 +135,49 @@
   .card .price{font:600 11px/1.5 var(--mono);color:var(--blue);margin-top:12px}
   .flipmark{position:absolute;right:16px;top:16px;font:11px/1 var(--mono);color:var(--sub);opacity:.6}
 
+  /* ── 反转档案 ── */
+  .archive{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+  .arow{display:grid;grid-template-columns:52px 1fr 1fr;gap:14px;align-items:center;
+    padding:11px 16px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer;transition:background .25s ease}
+  .arow:last-child{border-bottom:none}
+  .arow:hover{background:rgba(122,162,255,.08)}
+  .arow.on{background:rgba(255,179,92,.07)}
+  .arow .ano{font:600 11px/1 var(--mono);color:var(--blue);letter-spacing:1px}
+  .arow .aq{color:var(--ink);font-weight:600}
+  .arow .aa{color:var(--sub)}
+  .arow:hover .aa{color:var(--warm)}
+  .arow.added .ano{color:var(--warm)}
+
+  /* ── 数据 / 路线 / 投稿 ── */
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 16px;position:relative;overflow:hidden}
+  .stat b{display:block;font:650 27px/1.2 var(--mono);color:var(--blue);letter-spacing:-1px}
+  .stat span{font-size:12px;color:var(--sub);display:block;margin-top:8px;line-height:1.6}
+  .stat::after{content:"";position:absolute;right:-28px;bottom:-28px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(255,179,92,.12),transparent 70%)}
+  .route{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+  .step{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:12px;padding:18px}
+  .step .rng{font:600 11px/1 var(--mono);color:var(--warm);letter-spacing:2px}
+  .step h3{font-size:15px;margin:12px 0 6px;font-weight:600}
+  .step p{font-size:12.5px;color:var(--sub);margin:0;line-height:1.75}
+  .submitbox{background:linear-gradient(150deg,#16233f,#0d1529);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:22px}
+  .submitrow{display:flex;gap:10px;flex-wrap:wrap}
+  .submitrow input{flex:1 1 260px;background:rgba(6,12,26,.7);color:var(--ink);border:1px solid var(--line);
+    border-radius:8px;padding:11px 14px;font:14px/1.4 inherit;outline:none}
+  .submitrow input:focus{border-color:var(--blue)}
+  .submitrow input::placeholder{color:#6b7a96}
+  .submitnote{font-size:12px;color:var(--sub);margin:12px 0 0;min-height:20px}
+
   table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
   th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
   th{background:rgba(122,162,255,.09);font-weight:600;color:var(--blue)}
-  tbody tr{transition:background .25s ease,padding .25s ease}
+  tbody tr{transition:background .25s ease}
   tbody tr:hover{background:rgba(122,162,255,.07)}
   tbody tr:hover td:first-child::before{content:"●";color:var(--warm);margin-right:8px;font-size:9px}
   tr:last-child td{border-bottom:none}
   td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
   td:last-child{color:var(--sub)}
 
-  .cta{background:linear-gradient(135deg,#16233f,#0d1529);border:1px solid var(--line);color:#fff;border-radius:14px;padding:28px;margin-top:40px;position:relative;overflow:hidden}
+  .cta{background:linear-gradient(135deg,#16233f,#0d1529);border:1px solid var(--line);color:#fff;border-radius:14px;padding:28px;margin-top:48px;position:relative;overflow:hidden}
   .cta::before{content:"";position:absolute;width:180px;height:180px;right:-50px;bottom:-90px;border-radius:50%;background:radial-gradient(circle,rgba(255,179,92,.2),transparent 70%)}
   .cta h3{margin:0 0 8px;font-size:18px;font-weight:600}
   .cta p{margin:0;color:#b8c4dc;font-size:14px;position:relative}
@@ -115,41 +187,68 @@
 
   .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
-  @media(max-width:720px){
-    .cards{grid-template-columns:1fr}.card{height:158px}h1{font-size:27px}
+  @media(max-width:760px){
+    .cards,.route{grid-template-columns:1fr}.card{height:158px}h1{font-size:27px}
+    .grid4{grid-template-columns:repeat(2,1fr)}
     .wrap{padding:44px 18px 64px}.ifq{font-size:20px}.ifhint{display:none}
     .dots{margin-left:0}.glow{width:340px;height:340px}
+    .arow{grid-template-columns:40px 1fr;gap:8px}.arow .aa{grid-column:2;margin-top:2px}
+    .galaxy{height:auto;perspective:none;display:flex;overflow-x:auto;padding:8px 0 16px;cursor:default}
+    .ring{position:static!important;transform:none!important;display:flex;gap:10px}
+    .node{position:relative!important;left:auto;top:auto;transform:none!important;flex:0 0 150px;height:96px;backface-visibility:visible}
+    .galaxy::before{display:none}.galaxy-tip{display:none}
   }
   @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto}
-    .reveal{opacity:1;transform:none}.glow{display:none}
+    .reveal{opacity:1;transform:none}.glow,.stars{display:none}
+    .ring{transform:rotateX(-9deg)!important}
   }
 </style>
 </head>
 <body>
 <div class="glow" id="glow" aria-hidden="true"></div>
+<div class="stars" id="stars" aria-hidden="true"></div>
 <div class="wrap">
   <div class="eyebrow reveal"><span class="pulse"></span>AI SHORT FILMS · A ONE-MAN LAB</div>
   <h1 class="reveal">每期一个如果，30 秒讲一个小反转</h1>
-  <p class="lead reveal">画面全部由本地 AI 生成，主角、色调和声音都不换。不追热点、不搬运、不做教程，只把一个个奇怪的设定拍出来。<br><strong>每周两期，按编号更新。</strong></p>
+  <p class="lead reveal">画面全部由本地 AI 生成，主角、色调和声音都不换。不追热点、不搬运、不做教程，只把一个个奇怪的设定拍出来。<br><strong>每周两期，按编号更新。</strong>这里收留所有没发生的那一支。</p>
 
-  <!-- 如果生成器：设定与反转全部取自 04-content/选题库.md 的 12 期 -->
+  <!-- 如果生成器：3D 翻面，设定与反转全部取自 04-content/选题库.md 的 12 期 -->
   <div class="ifbox reveal" id="ifbox" role="group" aria-label="如果生成器">
     <div class="ifhead">
       <span class="iftag">IF / 如果</span>
       <span class="ifno" id="ifno">第 001 个如果</span>
       <span class="ifhint">点一下，看它怎么反转</span>
     </div>
-    <div class="ifq" id="ifq">如果城市每天只亮一盏灯</div>
-    <p class="ifa" id="ifa">最后发现灯是给人指路回家的</p>
+    <div class="ifstage">
+      <div class="ifcard" id="ifcard">
+        <div class="ifface">
+          <div class="ifq" id="ifq">如果城市每天只亮一盏灯</div>
+          <div class="ifsub">这一支世界，会从这里开始偏一下。</div>
+        </div>
+        <div class="ifface back">
+          <div class="backtag">THEN / 那么</div>
+          <p class="ifa" id="ifa">最后发现灯是给人指路回家的</p>
+          <div class="catch" id="catch">如果成立。</div>
+          <p class="backnote">这一支就到这里，下一支换个方向。</p>
+        </div>
+      </div>
+    </div>
     <div class="ifflow">
       <button class="btn" id="flipBtn" type="button">那么呢？</button>
       <button class="btn ghost" id="nextBtn" type="button">再想一个 →</button>
-      <span class="catch" id="catch">如果成立。</span>
+      <span class="flownote">或者点卡片本身，把它翻过来</span>
     </div>
     <div class="season"><span>一季 12 期 · 设定已写好，片子还在慢慢生成</span><div class="dots" id="dots"></div></div>
   </div>
 
+  <h2 class="reveal"><span class="num">01 /</span>12 个还没发生的世界</h2>
+  <p class="sub reveal">拖一下让它们转起来，点一张，就跳到那一支。</p>
+  <div class="galaxy reveal" id="galaxy" aria-label="12 期设定的 3D 星环"><div class="ring" id="ring"></div></div>
+  <div class="galaxy-tip reveal">← 按住左右拖 · 点卡片跳到那一期 →</div>
+
+  <h2 class="reveal"><span class="num">02 /</span>如果的规矩</h2>
+  <p class="sub reveal">翻过来看反面，那句才是真的规矩。</p>
   <div class="cards">
     <div class="card reveal" tabindex="0" role="button" aria-label="固定结构，点击翻面">
       <div class="inner">
@@ -171,7 +270,38 @@
     </div>
   </div>
 
-  <h2 class="reveal">栏目信息</h2>
+  <h2 class="reveal"><span class="num">03 /</span>反转档案 · 一季 12 支</h2>
+  <p class="sub reveal">设定都写好了，反转也提前剧透给你。点任意一行，回到上面那一支。</p>
+  <div class="archive reveal" id="archive"></div>
+
+  <h2 class="reveal"><span class="num">04 /</span>一个人的实验室</h2>
+  <p class="sub reveal">没有团队，没有排期表，只有一台机器和一堆被删掉的废片。</p>
+  <div class="grid4 reveal">
+    <div class="stat"><b>12</b><span>一季的期数<br>编号连载，不插队</span></div>
+    <div class="stat"><b>30<span style="font-size:14px">s</span></b><span>一期的长度<br>讲完就收，不拖</span></div>
+    <div class="stat"><b>2</b><span>每周两期<br>「一天」只是气质</span></div>
+    <div class="stat"><b>1</b><span>盏暖色的灯<br>每期都只亮这一盏</span></div>
+  </div>
+
+  <h2 class="reveal"><span class="num">05 /</span>这一季怎么走</h2>
+  <p class="sub reveal">12 期不是 12 个段子，是一条慢慢拐弯的线。</p>
+  <div class="route reveal">
+    <div class="step"><div class="rng">001 — 004</div><h3>先把世界拧歪</h3><p>每期只改一个物理规则：灯、雨、梦、机器。观众先学会「这一支不太对」。</p></div>
+    <div class="step"><div class="rng">005 — 008</div><h3>让反转回头咬人</h3><p>反转不再只是意外，开始指向那个一直没露面的人。废片、最后一句、凌晨的店。</p></div>
+    <div class="step"><div class="rng">009 — 012</div><h3>让主角变一次</h3><p>角标、表情、账本都开始有了自己的时间线。到第 12 期，观众才发现前 11 期是同一张脸。</p></div>
+  </div>
+
+  <h2 class="reveal"><span class="num">06 /</span>你也想到一个如果？</h2>
+  <p class="sub reveal">写一句试试，它会临时收进这一页的档案里。</p>
+  <div class="submitbox reveal">
+    <div class="submitrow">
+      <input id="myif" type="text" maxlength="60" placeholder="如果……" aria-label="写一个如果">
+      <button class="btn" id="addBtn" type="button">收进这一页 →</button>
+    </div>
+    <p class="submitnote" id="submitNote">只存在当前页面里，不会上传、不会保存，刷新就消失。</p>
+  </div>
+
+  <h2 class="reveal"><span class="num">07 /</span>栏目信息</h2>
   <table class="reveal">
     <tr><th>项</th><th>说明</th></tr>
     <tr><td>形态</td><td>30–60 秒竖屏短片；B 站 / 公众号另出横屏加长版与图文版</td></tr>
@@ -181,7 +311,7 @@
     <tr><td>标识</td><td>每期加显式角标与隐式元数据，发布时主动声明 AI 生成</td></tr>
   </table>
 
-  <h2 class="reveal">幕后与工具</h2>
+  <h2 class="reveal"><span class="num">08 /</span>幕后与工具</h2>
   <p class="lead reveal">偶尔写一点「这一期是怎么做出来的」，比如废片率、角色一致性怎么保持、一次生成一批分镜的笨办法。工具脚本和分镜素材会慢慢放出来。<br>
   仓库与文章链接：<span style="color:var(--blue)">开源仓库建设中，2026-12-27 上线后回填</span></p>
   <!-- 开源仓库上线后，将上面的占位文字替换为真实链接。 -->
@@ -201,6 +331,7 @@
 <script>
 (function(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var narrow = innerWidth <= 760;
 
   /* 12 期设定与反转，全部来自选题库 */
   var IFS = [
@@ -217,13 +348,21 @@
     ['如果一个周末真能写出批量脚本','它一口气画出了 30 个分镜'],
     ['如果折腾 30 天只记了一本账','最贵的不是电费，是删掉的 200 个废片']
   ];
+  var LABELS = ['只亮一盏灯','收集忘掉的梦','机器说算了','只淋一个人','塞进一张卡','废片拼成片',
+                '修复最后一句','凌晨便利店','角标的痕迹','第 12 期的表情','一口气 30 格','记了一本账'];
+  var EXTRA = [];
+  function all(){ return IFS.concat(EXTRA); }
+
   var i=0, flipped=false, touched=false, timer=null, autoTimer=null;
   var q=document.getElementById('ifq'), a=document.getElementById('ifa'),
       no=document.getElementById('ifno'), fb=document.getElementById('flipBtn'),
       nb=document.getElementById('nextBtn'), ca=document.getElementById('catch'),
-      dots=document.getElementById('dots'), box=document.getElementById('ifbox');
+      dots=document.getElementById('dots'), box=document.getElementById('ifbox'),
+      card=document.getElementById('ifcard'), ring=document.getElementById('ring'),
+      galaxy=document.getElementById('galaxy'), archive=document.getElementById('archive');
 
   for(var k=0;k<12;k++){ dots.appendChild(document.createElement('i')); }
+  function pad(n){ return String(n).padStart(3,'0'); }
   function paintDots(){
     var d=dots.children;
     for(var k=0;k<d.length;k++){ d[k].className = k<i ? 'past' : (k===i ? 'on' : ''); }
@@ -232,32 +371,91 @@
     clearInterval(timer);
     if(reduce){ q.textContent=text; return; }
     q.textContent=''; var n=0;
-    timer=setInterval(function(){ q.textContent=text.slice(0,++n); if(n>=text.length){clearInterval(timer);} },52);
+    timer=setInterval(function(){ q.textContent=text.slice(0,++n); if(n>=text.length){clearInterval(timer);} },46);
   }
-  function render(){ no.textContent='第 '+String(i+1).padStart(3,'0')+' 个如果'; type(IFS[i][0]); a.textContent=IFS[i][1]; paintDots(); }
+  function render(){
+    var arr=all();
+    no.textContent='第 '+pad(i+1)+' 个如果'; type(arr[i][0]); a.textContent=arr[i][1]; paintDots(); paintNodes();
+  }
   function flip(){
     flipped=!flipped;
-    a.classList.toggle('show',flipped); ca.classList.toggle('show',flipped); q.classList.toggle('dim',flipped);
-    fb.textContent=flipped?'收回去':'那么呢？';
-  }
-  function next(){
-    i=(i+1)%IFS.length; flipped=false;
-    a.classList.remove('show'); ca.classList.remove('show'); q.classList.remove('dim'); fb.textContent='那么呢？';
-    render();
+    card.classList.toggle('flipped',flipped); ca.classList.toggle('show',flipped);
+    q.classList.toggle('dim',flipped); fb.textContent=flipped?'收回去':'那么呢？';
   }
   function stopAuto(){ touched=true; clearTimeout(autoTimer); }
+  function setIndex(n){
+    var arr=all(); i=((n%arr.length)+arr.length)%arr.length;
+    flipped=false; card.classList.remove('flipped'); ca.classList.remove('show');
+    q.classList.remove('dim'); fb.textContent='那么呢？';
+    render();
+    if(i<12 && !narrow && !reduce){ target=-i*30; }
+    var rows=archive.children;
+    for(var k=0;k<rows.length;k++){ rows[k].classList.toggle('on',k===i); }
+    box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+  }
+  function next(){ stopAuto(); setIndex(i+1); }
   fb.addEventListener('click',function(e){e.stopPropagation();stopAuto();flip();});
-  nb.addEventListener('click',function(e){e.stopPropagation();stopAuto();next();});
-  box.addEventListener('click',function(){stopAuto();flip();});
+  nb.addEventListener('click',function(e){e.stopPropagation();next();});
+  box.addEventListener('click',function(e){ if(e.target.tagName==='BUTTON')return; stopAuto();flip(); });
   box.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();stopAuto();flip();}});
-  render();
-  if(!reduce){
-    autoTimer=setTimeout(function(){
-      if(!touched){ flip(); autoTimer=setTimeout(function loop(){ if(touched)return; next(); setTimeout(function(){if(!touched)flip();},3400); autoTimer=setTimeout(loop,8000); },4600); }
-    },2600);
+
+  /* 3D 星环 */
+  var R=310, rot=0, vel=0, target=null, dragging=false, lastX=0, moved=0;
+  var nodes=[];
+  (function build(){
+    for(var k=0;k<12;k++){
+      var el=document.createElement('div'); el.className='node'; el.setAttribute('data-i',k);
+      el.style.transform='rotateY('+(k*30)+'deg) translateZ('+R+'px)';
+      el.innerHTML='<div class="nno">IF '+pad(k+1)+'</div><div class="ntx">'+LABELS[k]+'</div><div class="ndot"></div>';
+      el.addEventListener('click',function(){ if(moved<6){ stopAuto(); setIndex(Number(this.getAttribute('data-i'))); } });
+      ring.appendChild(el); nodes.push(el);
+    }
+  })();
+  function paintNodes(){ for(var k=0;k<nodes.length;k++){ nodes[k].classList.toggle('on',k===i); } }
+  galaxy.addEventListener('pointerdown',function(e){ dragging=true; moved=0; lastX=e.clientX; galaxy.classList.add('dragging'); target=null; });
+  addEventListener('pointermove',function(e){
+    if(!dragging)return; var dx=e.clientX-lastX; lastX=e.clientX; moved+=Math.abs(dx);
+    rot+=dx*.32; vel=dx*.32;
+  });
+  addEventListener('pointerup',function(){ dragging=false; galaxy.classList.remove('dragging'); });
+  if(!narrow && !reduce){
+    (function tickRing(){
+      if(target!==null && !dragging){ rot+=(target-rot)*.085; if(Math.abs(target-rot)<.06){ rot=target; target=null; } }
+      else if(!dragging){ rot-=.055; rot+=vel; vel*=.93; }
+      ring.style.transform='rotateX(-9deg) rotateY('+rot+'deg)';
+      requestAnimationFrame(tickRing);
+    })();
   }
 
-  /* 卡片翻面（触屏用点击） */
+  /* 反转档案 */
+  function rowHTML(k,arr){
+    return '<div class="ano">'+pad(k+1)+'</div><div class="aq">'+arr[k][0]+'</div><div class="aa">↳ '+arr[k][1]+'</div>';
+  }
+  (function buildArchive(){
+    for(var k=0;k<IFS.length;k++){
+      var r=document.createElement('div'); r.className='arow'; r.innerHTML=rowHTML(k,IFS);
+      r.addEventListener('click',(function(n){return function(){ stopAuto(); setIndex(n); box.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); };})(k));
+      archive.appendChild(r);
+    }
+  })();
+
+  /* 临时投稿 */
+  var input=document.getElementById('myif'), addBtn=document.getElementById('addBtn'), note=document.getElementById('submitNote');
+  function addIf(){
+    var v=(input.value||'').trim(); if(!v){ note.textContent='先写一句「如果……」再收。'; return; }
+    var s=v.indexOf('如果')===0 ? v : '如果'+v;
+    EXTRA.push([s,'这一支先记在你名下，片子还没拍']);
+    var r=document.createElement('div'); r.className='arow added';
+    var k=all().length-1; r.innerHTML=rowHTML(k,all());
+    r.addEventListener('click',function(){ stopAuto(); setIndex(k); box.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); });
+    archive.appendChild(r); input.value='';
+    note.textContent='已收进这一页的档案（第 '+pad(k+1)+' 支）。不会上传、不会保存，刷新就消失。';
+    stopAuto(); setIndex(k);
+  }
+  addBtn.addEventListener('click',addIf);
+  input.addEventListener('keydown',function(e){ if(e.key==='Enter')addIf(); });
+
+  /* 卡片翻面 */
   var cards=document.querySelectorAll('.card');
   cards.forEach(function(c){
     c.addEventListener('click',function(){c.classList.toggle('flipped');});
@@ -272,6 +470,17 @@
     rev.forEach(function(e){io.observe(e);});
   }
 
+  /* 星尘 + 视差 */
+  if(!reduce){
+    var st=document.getElementById('stars'), html='';
+    for(var k=0;k<42;k++){
+      var sz=(Math.random()*1.8+.6).toFixed(1);
+      html+='<i style="left:'+(Math.random()*100).toFixed(2)+'%;top:'+(Math.random()*100).toFixed(2)+'%;width:'+sz+'px;height:'+sz+'px;animation-delay:'+(Math.random()*4).toFixed(2)+'s"></i>';
+    }
+    st.innerHTML=html;
+    addEventListener('scroll',function(){ st.style.transform='translateY('+(scrollY*.11)+'px)'; },{passive:true});
+  }
+
   /* 唯一暖光点：跟随鼠标，没人动就自己慢慢游走 */
   if(!reduce){
     var g=document.getElementById('glow'), cx=innerWidth*.7, cy=innerHeight*.35, tx=cx, ty=cy, auto=true;
@@ -282,6 +491,13 @@
       g.style.transform='translate3d('+cx+'px,'+cy+'px,0) translate(-50%,-50%)';
       requestAnimationFrame(tick);
     })();
+  }
+
+  render();
+  if(!reduce){
+    autoTimer=setTimeout(function(){
+      if(!touched){ flip(); autoTimer=setTimeout(function loop(){ if(touched)return; setIndex(i+1); setTimeout(function(){if(!touched)flip();},3600); autoTimer=setTimeout(loop,8600); },4800); }
+    },3000);
   }
 })();
 </script>
